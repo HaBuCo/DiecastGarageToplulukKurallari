@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DieCast Garage | Topluluk Kuralları / Community Guidelines</title>
+  <meta name="description" content="DieCast Garage topluluk kuralları ve içerik standartları.">
+  <style>
+    :root{
+      --bg: #ffffff;
+      --fg: #0f172a; /* slate-900 */
+      --muted:#475569; /* slate-600 */
+      --card:#f8fafc; /* slate-50 */
+      --border:#e2e8f0; /* slate-200 */
+      --accent:#f97316; /* orange-500 */
+      --accent-fg:#ffffff;
+      --code:#0b1020;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{
+        --bg:#0b1020;
+        --fg:#e5e7eb;
+        --muted:#94a3b8;
+        --card:#0f162e;
+        --border:#1f2a44;
+        --accent:#fb923c;
+        --accent-fg:#1b233a;
+        --code:#e5e7eb;
+      }
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background:var(--bg);
+      color:var(--fg);
+      line-height:1.65;
+    }
+    .container{ max-width: 960px; margin: 0 auto; padding: 24px; }
+    header{ position:sticky; top:0; z-index:10; background: color-mix(in oklab, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom:1px solid var(--border); }
+    .header-inner{ max-width:960px; margin:0 auto; padding:12px 24px; display:flex; gap:12px; align-items:center; justify-content:space-between; }
+    .brand{font-weight:700; letter-spacing:.2px}
+    .tag{font-size:.9rem; color:var(--muted)}
+    .lang-switch{ display:flex; gap:8px; background: var(--card); padding:6px; border-radius:999px; border:1px solid var(--border); }
+    .lang-switch button{ border:0; background:transparent; padding:8px 12px; border-radius:999px; cursor:pointer; color:var(--muted); font-weight:600; }
+    .lang-switch button.active{ background:var(--accent); color:var(--accent-fg); }
+    h1{font-size:1.8rem; margin:.6em 0 .2em}
+    h2{font-size:1.35rem; margin:1.6em 0 .4em}
+    h3{font-size:1.1rem; margin:1.2em 0 .3em}
+    p{margin:.6em 0}
+    ul{padding-left:1.2rem}
+    .card{ background:var(--card); border:1px solid var(--border); padding:16px; border-radius:16px; }
+    .meta{color:var(--muted); font-size:.95rem}
+    .notice{ border-left:4px solid var(--accent); padding:12px 14px; background: color-mix(in oklab, var(--card) 85%, transparent); border-radius:8px; margin:1rem 0; }
+    .toc{ display:flex; flex-wrap:wrap; gap:8px; margin:.6rem 0 1.2rem }
+    .toc a{ text-decoration:none; color:var(--fg); border:1px solid var(--border); padding:6px 10px; border-radius:999px; font-size:.92rem; background:var(--card) }
+    a{ color:var(--accent); }
+    code{background: color-mix(in oklab, var(--card) 80%, transparent); padding:.1rem .35rem; border-radius:6px; color:var(--code)}
+    footer{ margin:3rem 0 1rem; color:var(--muted); font-size:.9rem }
+    .hidden{ display:none !important; }
+    @media print{
+      header, .toc, .lang-switch{ display:none !important; }
+      body{ background:#fff; color:#000 }
+      a{text-decoration:underline; color:#000}
+      .card, .notice{ border-color:#ccc; background:#fff }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="brand">DieCast Garage</div>
+      <div class="tag">Topluluk Kuralları / Community Guidelines</div>
+    </div>
+    <div class="lang-switch" role="tablist" aria-label="Dil seçimi / Language">
+      <button id="btn-tr" class="active" role="tab" aria-selected="true" aria-controls="cg-tr">TR</button>
+      <button id="btn-en" role="tab" aria-selected="false" aria-controls="cg-en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Türkçe -->
+  <article id="cg-tr" lang="tr">
+    <h1>Topluluk Kuralları</h1>
+    <p class="meta">Son güncelleme: <strong>2025-09-15</strong></p>
+
+    <div class="toc">
+      <a href="#tr-amac">Amaç ve Kapsam</a>
+      <a href="#tr-davranis">Beklenen Davranışlar</a>
+      <a href="#tr-yasak">Yasaklı İçerik ve Davranışlar</a>
+      <a href="#tr-guvenlik">Güvenlik ve Güvenilirlik</a>
+      <a href="#tr-rapor">Raporlama ve Moderasyon</a>
+      <a href="#tr-yaptirim">Yaptırımlar ve İtiraz</a>
+      <a href="#tr-icerik-hak">İçerik Sahipliği ve Lisans</a>
+      <a href="#tr-takas">Takas ve Pazar Alanı</a>
+      <a href="#tr-gizlilik">Gizlilik ve Kişisel Veriler</a>
+      <a href="#tr-guncelleme">Güncellemeler</a>
+      <a href="#tr-iletisim">İletişim</a>
+      <a href="#tr-ilgili">İlgili Belgeler</a>
+    </div>
+
+    <section id="tr-amac" class="card">
+      <h2>Amaç ve Kapsam</h2>
+      <p>DieCast Garage topluluğu; die-cast ve koleksiyon araç tutkunlarını bir araya getirerek bilgi paylaşımı, koleksiyon tanıtımı, forum tartışmaları ve takas/alışveriş ilanları için güvenli ve saygılı bir ortam sağlar.</p>
+    </section>
+
+    <section id="tr-davranis">
+      <h2>Beklenen Davranışlar</h2>
+      <ul>
+        <li>Saygılı, kapsayıcı ve yardımsever olun.</li>
+        <li>Başlık ve açıklamalarda açık, doğru ve ilgili bilgiler verin.</li>
+        <li>Kaynak belirtin; telifli görsel/kopya metin kullanmayın.</li>
+        <li>Fiyat, durum (MOC/LOOSE), seri, değişim şartı gibi detayları net yazın.</li>
+        <li>Uygunsuz bir şey görürseniz raporlayın.</li>
+      </ul>
+    </section>
+
+    <section id="tr-yasak">
+      <h2>Yasaklı İçerik ve Davranışlar</h2>
+      <ul>
+        <li>Nefret söylemi, hakaret, tehdit, taciz, ayrımcılık</li>
+        <li>Şiddet, pornografik veya müstehcen içerik</li>
+        <li>Dolandırıcılık, sahte/yanıltıcı beyan, kimlik hırsızlığı</li>
+        <li>Telif/marka ihlali, korsan materyal</li>
+        <li>Spam, tekrar eden promosyon, bot/otomasyon, manipülasyon</li>
+        <li>Kötü amaçlı yazılım, güvenlik açığı istismarı, tersine mühendislik</li>
+        <li>İzinsiz kişisel veri paylaşımı (doxing), hassas verilerin ifşası</li>
+        <li>Tehlikeli/illegal ürün ve hizmetlerin reklamı</li>
+      </ul>
+    </section>
+
+    <section id="tr-guvenlik">
+      <h2>Güvenlik ve Güvenilirlik</h2>
+      <ul>
+        <li>Karşı tarafın profilini ve geçmiş paylaşımlarını inceleyin.</li>
+        <li>Ürün durumu ve orijinalliği için kanıt (foto/video) isteyin.</li>
+        <li>Adres/telefon gibi kişisel bilgileri yalnızca gerekli oldukça ve güvenli kanallardan paylaşın.</li>
+        <li>Platform dışı ödemelerde risk size aittir; güvenilir yöntemler kullanın.</li>
+      </ul>
+    </section>
+
+    <section id="tr-rapor" class="card">
+      <h2>Raporlama ve Moderasyon</h2>
+      <p>Kurallara aykırı içerikleri ve kullanıcıları uygulama içindeki raporlama araçları veya <a href="mailto:info@hegionsoft.com">info@hegionsoft.com</a> üzerinden bildirebilirsiniz. İnceleme sonunda içeriği kaldırma, uyarı, geçici/kalıcı askıya alma, ilan kapatma gibi işlemler uygulanabilir.</p>
+    </section>
+
+    <section id="tr-yaptirim">
+      <h2>Yaptırımlar ve İtiraz</h2>
+      <p>Yaptırım kararı alındığında kullanıcı bilgilendirilir. Hatalı olduğunu düşündüğünüz işlemler için belirtilen süre içinde itiraz edebilirsiniz. İtiraz, yeni bilgi/belge ile desteklenmelidir.</p>
+    </section>
+
+    <section id="tr-icerik-hak">
+      <h2>İçerik Sahipliği ve Lisans</h2>
+      <p>Yüklediğiniz içeriklerin mülkiyeti sizde kalır; ancak platformun çalışması için bize bu içerikleri <strong>dünya çapında, münhasır olmayan, devredilemez, alt lisanslanamaz, geri alınabilir ve ücretsiz</strong> bir lisansla <strong>barındırma, saklama, teknik işleme, gösterme ve dağıtma</strong> izni vermiş olursunuz. Telif ihlali şüphesinde içeriği kaldırabiliriz.</p>
+    </section>
+
+    <section id="tr-takas">
+      <h2>Takas ve Pazar Alanı</h2>
+      <p><strong>Platform rolü:</strong> DieCast Garage yalnızca kullanıcıların birbirleriyle etkileşim kurmasını sağlayan bir platformdur; takas/alış-satış işlemlerinde <strong>taraf değiliz</strong>. Anlaşmazlıklar tamamen kullanıcılar arasındadır.</p>
+      <ul>
+        <li>İlan doğruluğu ve ürün uygunluğu ilan sahibinin sorumluluğundadır.</li>
+        <li>Üçüncü taraf ödeme/lojistik süreçleri platformdan bağımsızdır.</li>
+        <li>Dolandırıcılık şüphesini derhal raporlayın; gerekli durumda hesabı askıya alabiliriz.</li>
+      </ul>
+    </section>
+
+    <section id="tr-gizlilik">
+      <h2>Gizlilik ve Kişisel Veriler</h2>
+      <p>Kişisel verilerinizin işlenmesine ilişkin detaylar için <a href="./index.html">Gizlilik Politikası</a>’na bakınız. Topluluk alanlarında paylaştığınız bilgilerin görünürlüğünden siz sorumlusunuz.</p>
+    </section>
+
+    <section id="tr-guncelleme" class="card">
+      <h2>Güncellemeler</h2>
+      <p>Bu kurallar dönemsel olarak güncellenebilir. Önemli değişikliklerde uygulama içi bildirim yapılır.</p>
+    </section>
+
+    <section id="tr-iletisim">
+      <h2>İletişim</h2>
+      <p>Sorular ve bildirimler için: <a href="mailto:info@hegionsoft.com">info@hegionsoft.com</a></p>
+    </section>
+
+    <section id="tr-ilgili" class="notice">
+      <h3>İlgili Belgeler</h3>
+      <ul>
+        <li><a href="./terms.html">Kullanım Şartları</a></li>
+        <li><a href="./subscription.html">Abonelik Şartları</a></li>
+        <li><a href="./index.html">Gizlilik Politikası</a></li>
+      </ul>
+    </section>
+  </article>
+
+  <!-- English -->
+  <article id="cg-en" lang="en" class="hidden" aria-hidden="true">
+    <h1>Community Guidelines</h1>
+    <p class="meta">Last updated: <strong>2025-09-15</strong></p>
+
+    <div class="toc">
+      <a href="#en-purpose">Purpose & Scope</a>
+      <a href="#en-conduct">Expected Conduct</a>
+      <a href="#en-prohibited">Prohibited Content & Behavior</a>
+      <a href="#en-safety">Safety & Trust</a>
+      <a href="#en-report">Reporting & Moderation</a>
+      <a href="#en-enforcement">Enforcement & Appeals</a>
+      <a href="#en-content-rights">Content Ownership & License</a>
+      <a href="#en-trades">Trades & Marketplace</a>
+      <a href="#en-privacy">Privacy</a>
+      <a href="#en-updates">Updates</a>
+      <a href="#en-contact">Contact</a>
+      <a href="#en-related">Related Documents</a>
+    </div>
+
+    <section id="en-purpose" class="card">
+      <h2>Purpose & Scope</h2>
+      <p>DieCast Garage connects die-cast and collectible car enthusiasts for knowledge sharing, collection showcases, forum discussions, and trade/listing activities in a respectful and safe environment.</p>
+    </section>
+
+    <section id="en-conduct">
+      <h2>Expected Conduct</h2>
+      <ul>
+        <li>Be respectful, inclusive, and helpful.</li>
+        <li>Use clear and relevant titles/descriptions.</li>
+        <li>Credit sources; do not use copyrighted images/text without rights.</li>
+        <li>Disclose item condition (MOC/LOOSE), series, price, and trade terms clearly.</li>
+        <li>Report anything that violates these rules.</li>
+      </ul>
+    </section>
+
+    <section id="en-prohibited">
+      <h2>Prohibited Content & Behavior</h2>
+      <ul>
+        <li>Hate speech, insults, threats, harassment, discrimination</li>
+        <li>Violence, pornographic or obscene content</li>
+        <li>Fraud, deceptive statements, identity theft</li>
+        <li>Copyright/trademark infringement; pirated materials</li>
+        <li>Spam, repeated promotions, bots/automation, manipulation</li>
+        <li>Malware, security exploitation, reverse engineering</li>
+        <li>Unauthorized sharing of personal data (doxing), sensitive data exposure</li>
+        <li>Advertising illegal/dangerous goods or services</li>
+      </ul>
+    </section>
+
+    <section id="en-safety">
+      <h2>Safety & Trust</h2>
+      <ul>
+        <li>Review profiles and post history of counterparts.</li>
+        <li>Ask for proof (photos/videos) of item condition and authenticity.</li>
+        <li>Share personal details (address/phone) only when necessary and via secure channels.</li>
+        <li>Off-platform payments are at your own risk; use trusted methods.</li>
+      </ul>
+    </section>
+
+    <section id="en-report" class="card">
+      <h2>Reporting & Moderation</h2>
+      <p>Report rule-violating content/users via in-app tools or <a href="mailto:info@hegionsoft.com">info@hegionsoft.com</a>. We may remove content, issue warnings, suspend/terminate accounts, or close listings after review.</p>
+    </section>
+
+    <section id="en-enforcement">
+      <h2>Enforcement & Appeals</h2>
+      <p>Users are notified of enforcement actions. You may appeal within the stated period, supported by new information or evidence.</p>
+    </section>
+
+    <section id="en-content-rights">
+      <h2>Content Ownership & License</h2>
+      <p>You retain ownership of your uploads. To operate the platform, you grant us a <strong>worldwide, non-exclusive, non-transferable, non-sublicensable, revocable, royalty-free</strong> license to <strong>host, store, technically process, display, and distribute</strong> your content solely to provide platform functionality. We may remove content suspected of infringement.</p>
+    </section>
+
+    <section id="en-trades">
+      <h2>Trades & Marketplace</h2>
+      <p><strong>Platform role:</strong> DieCast Garage only enables user-to-user interaction; we are <strong>not a party</strong> to trades/sales. Any disputes are strictly between users.</p>
+      <ul>
+        <li>Listing accuracy and item suitability are the seller’s responsibility.</li>
+        <li>Third-party payment/shipping processes are independent of the platform.</li>
+        <li>Report suspected fraud immediately; we may suspend accounts where necessary.</li>
+      </ul>
+    </section>
+
+    <section id="en-privacy">
+      <h2>Privacy</h2>
+      <p>See our <a href="./index.html">Privacy Policy</a> for personal data processing details. You are responsible for what you share in public community areas.</p>
+    </section>
+
+    <section id="en-updates" class="card">
+      <h2>Updates</h2>
+      <p>These Guidelines may be updated periodically. Material changes will be communicated in-app.</p>
+    </section>
+
+    <section id="en-contact">
+      <h2>Contact</h2>
+      <p>Questions or reports: <a href="mailto:info@hegionsoft.com">info@hegionsoft.com</a></p>
+    </section>
+
+    <section id="en-related" class="notice">
+      <h3>Related Documents</h3>
+      <ul>
+        <li><a href="./terms.html">Terms of Service</a></li>
+        <li><a href="./subscription.html">Subscription Terms</a></li>
+        <li><a href="./index.html">Privacy Policy</a></li>
+      </ul>
+    </section>
+  </article>
+
+  <footer>
+    © <span id="year"></span> DieCast Garage — Bu sayfa bilgilendirme amaçlıdır.
+  </footer>
+</main>
+
+<script>
+  (function(){
+    const btnTR = document.getElementById('btn-tr');
+    const btnEN = document.getElementById('btn-en');
+    const tr = document.getElementById('cg-tr');
+    const en = document.getElementById('cg-en');
+
+    function setLang(lang){
+      const isTR = lang === 'tr';
+      tr.classList.toggle('hidden', !isTR);
+      tr.setAttribute('aria-hidden', String(!isTR));
+      en.classList.toggle('hidden', isTR);
+      en.setAttribute('aria-hidden', String(isTR));
+      btnTR.classList.toggle('active', isTR);
+      btnTR.setAttribute('aria-selected', String(isTR));
+      btnEN.classList.toggle('active', !isTR);
+      btnEN.setAttribute('aria-selected', String(!isTR));
+      document.documentElement.lang = isTR ? 'tr' : 'en';
+      try{ localStorage.setItem('cg_lang', lang); }catch(e){}
+    }
+
+    btnTR.addEventListener('click', () => setLang('tr'));
+    btnEN.addEventListener('click', () => setLang('en'));
+
+    // restore preference
+    let pref = 'tr';
+    try{ pref = localStorage.getItem('cg_lang') || 'tr'; }catch(e){}
+    setLang(pref);
+
+    // footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>
